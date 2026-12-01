@@ -294,3 +294,5 @@ Ao finalizar, apresente somente:
 6. Sugestão de commit.
 
 Encerre a fase e aguarde autorização para implementar.
+
+> Documento histórico sanitizado para publicação na REV02: somente referências pessoais de ambiente foram substituídas; objetivos, requisitos, decisões e resultados técnicos foram preservados.

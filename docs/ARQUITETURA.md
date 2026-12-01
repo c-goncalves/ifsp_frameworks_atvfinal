@@ -15,7 +15,7 @@ Diretriz da migração: monólito modular simples em PHP nativo, páginas render
 - `tests/`: espaço de testes, sem exigir PHPUnit ou Playwright. Preferir HTTP/Python existente, banco e navegador.
 - `docker/`, Dockerfile, compose.yaml e Composer: preservados; instruções de execução no [README](../README.md).
 
-Sem Controllers, Services, Middleware e Validators como diretórios obrigatórios. Validações e regras podem ser funções/classes compartilhadas em local coerente, sem duplicação nem perda dos controles de [segurança](../SEGURANCA.md). Sem API REST, ORM, microsserviços ou injeção de dependência complexa sem requisito concreto.
+Sem Controllers, Services, Middleware e Validators como diretórios obrigatórios. Validações e regras podem ser funções/classes compartilhadas em local coerente, sem duplicação nem perda dos controles de [segurança](agents/SEGURANCA.md). Sem API REST, ORM, microsserviços ou injeção de dependência complexa sem requisito concreto.
 
 ## Fluxo proposto para a implementação
 

@@ -10,7 +10,7 @@ Pendente: RS01–RS10 como funcionalidades integradas (hash de senhas, autentica
 
 ## Controles planejados — Fase 01
 
-Estado: não implementados; a seção da Fase 00 acima permanece como evidência do que já existe. As histórias e regras ficam no [PRD](docs/PRD.md); testes em [TESTES.md](TESTES.md).
+Estado: não implementados; a seção da Fase 00 acima permanece como evidência do que já existe. As histórias e regras ficam no [PRD](../PRD.md); testes em [TESTES.md](TESTES.md).
 
 | ID | Controle e critério de implementação | Teste previsto |
 |---|---|---|
@@ -38,3 +38,22 @@ A seção “Controles planejados” acima registra o estado anterior. RS01–RS
 - `database/seed.php`: somente CLI, hashes e senhas fictícias via stdin, transação, sem duplicação/reset; `.env.demo.json` local 0600 ignorado e bloqueado por HTTP. FK, enums, e-mail UNIQUE e padrões no banco; UTC na conexão e apresentação São Paulo.
 
 Verificações incrementais estão em TESTES.md. Não significam auditoria completa. Rate limit, recuperação de senha, expiração por inatividade, logs de auditoria e HTTPS público não foram adicionados; os opcionais permanecem fora do MVP. Bootstrap/infraestrutura e credenciais de banco não foram alterados. Não há cofre ou proteção contra administrador do Docker/host, conforme limitações anteriores.
+
+## Resultado da auditoria — Fase 03
+
+Diagnóstico estático e TS01–TS12 executados: **12 aprovados**, sem vulnerabilidade concreta identificada nos controles obrigatórios no escopo examinado. Não houve correção funcional de segurança; o refinamento de tabela é exclusivamente visual. Não concluir segurança absoluta ou ausência de falhas fora dos casos executados.
+
+| Requisito | Responsável concreto | Evidência final |
+|---|---|---|
+| RS01 | auth/register.php e login.php; database/seed.php | TS02/TS03: recusa de senha incorreta, hashes reconhecidos, verificação sem valores expostos |
+| RS02 | bootstrap.php: current_user/require_user | TS01/TS12: sem sessão e replay do cookie antigo bloqueados |
+| RS03 | bootstrap.php: require_user; rotas admin | TS06/TS07: perfil confirmado no servidor antes de consultar/gravar |
+| RS04 | Database.php: PDO nativo; consultas parametrizadas | TS08: login/ID/enum/texto não alteram SQL |
+| RS05 | bootstrap.php: e; templates/components/ui.php | TS09: escape e execução efetivamente verificados em Chromium |
+| RS06 | tickets.php: get_ticket; employee/edit.php e delete.php | TS04/TS11: autor/status na leitura e gravação; negativas sem alteração no banco |
+| RS07 | bootstrap.php: csrf_token/check_csrf e cada POST | TS10: nove POST com token ausente/inválido retornaram 403 |
+| RS08 | bootstrap.php; auth/login.php e logout.php | Novo ID no login; TS12: cookie expirado/sessão destruída, replay sem acesso |
+| RS09 | bootstrap.php: input/ticket_id; ticket_values; register/status | Campos vazios, enums/IDs e transições inválidos rejeitados; banco preservado |
+| RS10 | auth/register.php: INSERT com perfil literal; seed só CLI | TS05: parâmetro de perfil não promove; rota administrativa recusada |
+
+Arquivos bootstrap/tickets/Database sob src/Security, src/Repositories e src/Config respectivamente; páginas sob public/. Detalhes reproduzíveis e limites em [TESTES.md](TESTES.md). Não foram testados infraestrutura externa, publicação HTTPS, proteção contra administrador do host, leitor de tela ou ferramentas indisponíveis. Impeccable não executado.

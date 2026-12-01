@@ -361,3 +361,5 @@ Apresente somente:
 Registre esta solicitação em PROMPTS.md.
 
 Encerre a execução após concluir a migração. Não avance automaticamente para a implementação do sistema.
+
+> Documento histórico sanitizado para publicação na REV02: somente referências pessoais de ambiente foram substituídas; objetivos, requisitos, decisões e resultados técnicos foram preservados.

@@ -2,7 +2,7 @@
 
 Bootstrap 5 já disponível localmente; PHP renderiza HTML semântico, CSS e JavaScript nativos. A página atual é temporária, não um dashboard definitivo.
 
-Padrões de componentes, formulários, estados e navegação definidos abaixo para implementar na Fase 02. As instruções de implementação ficam na [skill php-bootstrap](skills/php-bootstrap/SKILL.md), alinhadas ao [PRD](docs/PRD.md).
+Padrões de componentes, formulários, estados e navegação definidos abaixo para implementar na Fase 02. As instruções de implementação ficam na [skill php-bootstrap](../../skills/php-bootstrap/SKILL.md), alinhadas ao [PRD](../PRD.md).
 
 Não há identidade visual definitiva aprovada nem revisão visual concluída. Revisão com Impeccable prevista somente para a Fase 03; disponibilidade e acesso à ferramenta serão verificados nessa etapa, sem instalação nesta migração.
 
@@ -36,3 +36,7 @@ Prioridade baixa: badge secondary; média: warning com texto escuro; alta: dange
 Navegação por Tab/Shift+Tab, foco visível, botões com nomes claros, main/nav com identificação e link para pular ao conteúdo. Não usar placeholders como único label. Mensagens informativas em role=status e erros relevantes em role=alert, sem interromper repetidamente a leitura. Alvos de toque confortáveis e formulários utilizáveis com zoom; revisão proposta em 360px, 768px e desktop, incluindo teclado. Não esconder dados essenciais para caber na tela.
 
 Critérios F08 e revisão manual ficam em [TESTES.md](TESTES.md). Não há mockup, CSS novo ou revisão de navegador realizada nesta fase; Impeccable permanece previsto para a Fase 03.
+
+## Refinamento verificado na Fase 03
+
+V01: manter títulos com quebra e todas as colunas, mas evitar fragmentação de palavras nos demais dados/cabeçalhos. Tabela com largura mínima e rolagem contida no móvel; sem ocultar autor/status/ações para caber. Recomendação aceita por legibilidade e preservação de informação. Mudança pontual em style.css, inspecionada em capturas e retestada em Chromium 1366/360, com menu por Enter e foco por Tab. Sem redesenho nem dependência adicional. Impeccable indisponível: não atribuir essa revisão à ferramenta. Não há certificação completa de acessibilidade.

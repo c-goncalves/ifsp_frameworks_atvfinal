@@ -123,3 +123,65 @@ Falhas e correções: formulário inválido retornou inicialmente 200 por defini
 Limites: sem navegador gráfico disponível, não foi executada revisão renderizada em 360/768/desktop, teclado ou contraste. Responsividade implementada por CSS/HTML e revisão de estrutura; F08 aprofundado/Impeccable continuam pendentes. A falha real do banco não foi provocada novamente nesta fase; o contrato positivo do healthcheck foi verificado e o SELECT 1/retorno 503 genérico foram preservados no código. Tentativas de SQL Injection, replay de cookie antigo, toda a matriz de CSRF/rotas e demais casos completos S01–S12 continuam pendentes de B07. Os testes pontuais acima não autorizam marcar a auditoria como concluída.
 
 Resultado: Fase 02 concluída funcionalmente nos incrementos B01–B06, sujeita à auditoria final e revisão visual da Fase 03. Sem rebuild, reinstalação, commit ou push.
+
+## Fase 03 — auditoria final local
+
+Execução em 30/11/2026, exclusivamente localhost:8082. TS01–TS12 correspondem aos antigos S01–S12 na mesma ordem do AF.pdf. Os estados pendentes nas seções anteriores são registros históricos; esta seção contém o resultado vigente.
+
+Diagnóstico estático concluído antes de alterar código: nenhuma vulnerabilidade concreta identificada nos controles obrigatórios examinados. Relatório com arquivos/linhas em `docs/evidencias/auditoria-estatica.md` (evidência local não versionada). Nenhuma correção de segurança foi inventada ou necessária no escopo executado. Cobertura limitada aos casos abaixo, sem garantia de segurança absoluta.
+
+| ID | Resultado esperado | Resultado observado | Situação |
+|---|---|---|---|
+| TS01 | Bloquear páginas privadas sem login | Rotas privadas de leitura/alteração bloqueadas sem sessão; banco intacto. | Aprovado |
+| TS02 | Recusar credenciais inválidas | Senha incorreta recusada com HTTP 422; sem acesso privado. | Aprovado |
+| TS03 | Não persistir senhas em texto puro | Hashes de todos os usuários reconhecidos; senhas fictícias verificadas sem expor valores. | Aprovado |
+| TS04 | Impedir Carlos de acessar chamados de Mariana | Carlos recebeu 404 ao consultar/editar/excluir chamado temporário de Mariana; banco intacto. | Aprovado |
+| TS05 | Cadastro público sempre funcionário | Cadastro com perfil manipulado persistiu funcionário e não acessou admin. | Aprovado |
+| TS06 | Negar operações administrativas a funcionário | Todas as rotas administrativas recusaram funcionário com 403; banco intacto. | Aprovado |
+| TS07 | Funcionário não altera status | Campos status/resposta/autor injetados na edição ignorados; rota de status negada. | Aprovado |
+| TS08 | Entrada não muda estrutura SQL | Tentativas em login/ID/enum recusadas; texto SQL permaneceu literal, sem autenticar ou alterar estrutura. | Aprovado |
+| TS09 | Conteúdo não executa JavaScript | Título/descrição/resposta com payload escapados; Chromium não executou marcador em listas, detalhe e edição. | Aprovado |
+| TS10 | Rejeitar operações sem CSRF válido | Nove POST testados sem token e com token inválido; todos 403 e banco intacto. | Aprovado |
+| TS11 | Impedir edição/exclusão em atendimento | Próprio chamado em atendimento não pode ser editado/excluído, inclusive via POST; banco intacto. | Aprovado |
+| TS12 | Cookie antigo não reabre sessão após logout | Logout invalidou sessão; cookie antigo de funcionário/admin não reabre página privada. | Aprovado |
+
+**Total obrigatório: 12 aprovados, 0 reprovados, 0 não testados.** Casos negados de IDOR/perfil/CSRF/edição verificaram fingerprint dos registros antes/depois, além do HTTP. Testes usaram Carlos, Mariana e Roberto existentes e registros temporários próprios; a limpeza restaurou os registros originais exatamente (3 usuários e 6 chamados nesta execução). Auto incrementos podem avançar por inserções de teste; registros originais e seus campos permaneceram idênticos.
+
+Reprodução: `python3 -B tests/Integration/audit.py`. Reutiliza Client do smoke, biblioteca padrão e Chromium instalado em cache/CHROME_BIN; nenhum pacote foi instalado. A ausência de navegador em outra máquina deve marcar TS09 como Não testado, mesmo com escape HTTP correto. JSON sanitizado em `docs/evidencias/auditoria-resultados.json` (evidência local não versionada), sem senhas/cookies/tokens.
+
+### Validação funcional e visual
+
+- `python3 -B tests/Integration/smoke.py`: fluxo integrado passou novamente, incluindo cadastro/duplicidade, login/logout, CRUD, isolamento, transições/resposta, exclusão e painéis. Reler detalhe verificou persistência; exclusões limitaram-se aos registros gerados pelo teste.
+- `python3 -B tests/Integration/audit.py --functional-extra`: campos obrigatórios, categoria/prioridade inválidas, ID inexistente/malformado e contagens por status comparadas diretamente ao banco; todos aprovados e erros sem persistência.
+- Chromium for Testing já instalado: login, cadastro, painéis, criação, detalhe/edição e atendimento em 1366px e 360px; sem overflow horizontal da página, controles com labels, h1/main/nav, foco por Tab, menu abre/fecha por Enter e estado vazio. Capturas desktop/mobile de painéis/formulário/atendimento geradas sem campos secretos visíveis; inspecionadas visualmente amostras desktop/mobile.
+- Achado visual V01: overflow-wrap global quebrava palavras de cabeçalhos, autor e ação na tabela desktop. Correção pontual em public/assets/css/style.css: largura mínima de tabela, nowrap de colunas de dados/cabeçalhos, título com quebra permitida e rolagem dentro de table-responsive. Recomendação aceita: preservar todas as colunas e rolagem interna em móvel; rejeitada a alternativa de esconder dados essenciais para caber na tela.
+- Reteste afetado: `python3 -B tests/Integration/audit.py --visual-only` passou sem repetir TS01–TS12. O teste de Enter inicialmente enviava sequência incompleta; ajuste no simulador produziu ativação nativa correta, sem alteração de lógica da aplicação.
+
+**Impeccable não disponível:** sem comando no PATH, skill/instalação local nas fontes consultadas ou ferramenta conectada. O material da disciplina contém referência, mas não fornece uma instalação utilizável nesta sessão. Nenhum comando foi inventado e nenhuma ferramenta instalada. Revisão específica com Impeccable permanece Não testada; a revisão real em Chromium não foi atribuída ao Impeccable. Não foi feita certificação WCAG ou teste com leitor de tela. HTTPS público continua não validado.
+
+### Preparação da entrega
+
+Histórico Git existente: quatro commits temáticos reais, organizados após a Fase 02, sem datas retroativas; não comprova versões intermediárias de desenvolvimento. Não criado novo commit/push nesta fase. Evidências locais estão ignoradas por padrão; sumário sanitizado em docs/evidencias/README.md. Conferência dos entregáveis e proteção dos arquivos sensíveis registrada ao final desta execução. Identificação/revisão do aluno e envio ao professor permanecem pendentes.
+
+Auditoria de segurança e validação funcional concluídas; B07 fica com limitação de revisão Impeccable, sem declarar integralmente cumprida a revisão com essa ferramenta indisponível.
+
+Conferência final de integridade: infraestrutura, credenciais, skills e AF.pdf idênticos ao início. Sete fontes auxiliares de docs/source presentes no snapshot inicial estão ausentes ao final; não houve comando desta execução para removê-las e não foram recriadas. Preservação desses sete arquivos não pode ser confirmada; verificar a alteração externa antes de concluir essa obrigação. Segredos permanecem ignorados, .env.example rastreado, sem senhas locais nos candidatos. Entregáveis locais e oito capturas presentes; git diff --check sem erros, sem staging/novos commits.
+
+## REV02 — verificações de privacidade e portabilidade
+
+Sem reexecução de testes funcionais: PHP/SQL/JS/CSS e infraestrutura executável não foram modificados nesta revisão. Preservados os resultados anteriores e hashes de credenciais, materiais originais presentes, imagens e código. Mudanças limitadas a documentação, links e regras de exclusão; reorganização paralela de documentos preservada.
+
+- Quatro caminhos pessoais removidos dos arquivos atuais; busca pós-sanitização sem correspondências de caminhos pessoais, identidade configurada ou senhas locais nos candidatos publicáveis.
+- Oito imagens inspecionadas visualmente e por chunks PNG, sem dados/metadados pessoais encontrados; nenhuma imagem editada ou evidência falsificada. Relatórios textuais não armazenam cookies/tokens/senhas.
+- Segredos locais, vendor, fonte privada, backups originais, IDE, caches, Zone.Identifier, HAR, sessões e arquivos compactados protegidos. .env.example permitido; nenhum arquivo ignorado já rastreado.
+- Snapshot temporário dos arquivos atuais elegíveis, sem Git/segredos/vendor/fontes privadas: Dockerfile, Compose, Composer, entrypoint, conexão, controles, templates, schema/seed presentes. Verificação estática de portabilidade, **sem afirmar execução de um clone limpo** ou novo build.
+- Links relativos conferidos para a organização atual em docs/agents; documentação pública não solicita inserir identificação pessoal no README.
+- Quatro commits e 95 objetos auditados; identidade pessoal dos autores/committers e quatro caminhos no commit 481e14e permanecem. Uma branch, zero tags/stashes/remotos/objetos inacessíveis reportados. Nenhuma reescrita ou alteração de identidade realizada.
+
+Relatório local sanitizado: `docs/evidencias/rev02-privacidade.json` (evidência local não versionada). Situações distintas: árvore atual revisada; histórico não sanitizado; publicação **pendente**. Rotação não indicada pelos achados de credenciais desta auditoria. A revisão de Impeccable e as demais pendências acadêmicas anteriores não foram simuladas ou encerradas pela sanitização.
+
+## Conferência após autorização de sanitização e commit
+
+Histórico main regravado somente para remover caminhos pessoais, mantendo mensagens/identidade pública e datas originais; backup Git privado preservado. Três primeiros commits inalterados; dois hashes posteriores substituídos. Worktree idêntico antes/depois da regravação, sem reset destrutivo ou limpeza de objetos. Remoto consultado vazio; envio normal autorizado.
+
+Conferências finais limitadas a privacidade, links públicos, staging e metadados Git. Não repetir testes funcionais pela operação de commit; resultados anteriores permanecem válidos. AGENTS.md é instrução local ignorada e não requisito para executar o clone; links públicos não dependem desse arquivo. Objetos/backups originais só locais, sem envio de refs privadas.

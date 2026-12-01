@@ -345,3 +345,5 @@ Apresente um relatório conciso contendo:
 Registre a Fase 02 como concluída somente se os critérios forem efetivamente atendidos.
 
 Encerre sem iniciar a auditoria final.
+
+> Documento histórico sanitizado para publicação na REV02: somente referências pessoais de ambiente foram substituídas; objetivos, requisitos, decisões e resultados técnicos foram preservados.

@@ -491,3 +491,5 @@ Apresente somente:
 10. Checklist dos entregáveis.
 
 Encerre após concluir a auditoria e preparar a entrega.
+
+> Documento histórico sanitizado para publicação na REV02: somente referências pessoais de ambiente foram substituídas; objetivos, requisitos, decisões e resultados técnicos foram preservados.

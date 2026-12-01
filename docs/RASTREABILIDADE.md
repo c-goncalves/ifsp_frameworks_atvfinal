@@ -1,6 +1,6 @@
 # Rastreabilidade — planejamento consolidado
 
-Matriz inicial preservada abaixo como registro da preparação; a matriz consolidada ao final é a referência vigente. Sem evidência de implementação de negócio. O [PRD](PRD.md) contém os requisitos; [PLANEJAMENTO.md](../PLANEJAMENTO.md) contém as tarefas de consolidação.
+Matriz inicial preservada abaixo como registro da preparação; a matriz consolidada ao final é a referência vigente. Sem evidência de implementação de negócio. O [PRD](PRD.md) contém os requisitos; [PLANEJAMENTO.md](agents/PLANEJAMENTO.md) contém as tarefas de consolidação.
 
 | Escopo | Tarefa de planejamento | Implementação | Validação prevista |
 |---|---|---|---|
@@ -13,11 +13,11 @@ Matriz inicial preservada abaixo como registro da preparação; a matriz consoli
 | Análise crítica, decisões e prompts | P05 | Registro contínuo | Revisão dos documentos, sem presumir aprovação humana |
 | Validação individual | P05 | Respostas pendentes | Explicação baseada no sistema implementado |
 
-A matriz consolidada a seguir vincula individualmente RF/RS às tarefas e aos casos de teste. Não marcar requisitos como aprovados com base em código gerado ou testes apenas planejados. Evidências reais de infraestrutura preservadas em [TESTES.md](../TESTES.md).
+A matriz consolidada a seguir vincula individualmente RF/RS às tarefas e aos casos de teste. Não marcar requisitos como aprovados com base em código gerado ou testes apenas planejados. Evidências reais de infraestrutura preservadas em [TESTES.md](agents/TESTES.md).
 
 ## Matriz consolidada vigente
 
-Histórias e critérios no [PRD](PRD.md); tarefas Must no [backlog](../PLANEJAMENTO.md); testes em [TESTES.md](../TESTES.md). Cobertura significa planejamento, não implementação ou aprovação. Todos os testes de negócio estão pendentes.
+Histórias e critérios no [PRD](PRD.md); tarefas Must no [backlog](agents/PLANEJAMENTO.md); testes em [TESTES.md](agents/TESTES.md). Cobertura significa planejamento, não implementação ou aprovação. Todos os testes de negócio estão pendentes.
 
 | Requisito | Histórias | Tarefas | Testes previstos |
 |---|---|---|---|
@@ -52,4 +52,29 @@ A matriz consolidada acima permanece como contrato de cobertura. B01–B06 imple
 | RF03/RF04, RS04/RS05/RS06/RS09 | src/Repositories/tickets.php; public/employee/ e public/admin/ | CRUD, isolamento, texto escapado, resposta e sequência de status |
 | RF05, menu e interface | public/employee/index.php, admin/index.php, public/index.php; templates/components/ui.php; public/assets/css/style.css | Contagens próprias/globais, menu, entrada e healthcheck HTTP; revisão visual pendente |
 
-Reprodução: `tests/Integration/smoke.py`; resultados/limites em [TESTES.md](../TESTES.md). Nenhum requisito obrigatório sem implementação identificado; comprovação final de segurança e responsividade depende da Fase 03.
+Reprodução: `tests/Integration/smoke.py`; resultados/limites em [TESTES.md](agents/TESTES.md). Nenhum requisito obrigatório sem implementação identificado; comprovação final de segurança e responsividade depende da Fase 03.
+
+## Situação final local — Fase 03
+
+TS01–TS12 usam os mesmos casos S01–S12 previstos na matriz consolidada. Histórias, tarefas e implementação dessa matriz permanecem válidas; estado vigente a seguir.
+
+| Requisito | História / tarefa | Implementação | Validação / situação |
+|---|---|---|---|
+| RF01 | HU01/HU10; B01/B03/B07 | schema/seed; cadastro | Smoke + TS03/TS05; aprovado localmente |
+| RF02 | HU02; B02/B03/B07 | bootstrap; login/logout | Smoke + TS01/TS02/TS12; aprovado |
+| RF03 | HU03–HU08/HU10; B01/B04/B05/B07 | tickets.php; employee/admin | Smoke integrado, TS04/TS06, funcionais extras; aprovado |
+| RF04 | HU03/HU05/HU07/HU08; B04/B05/B07 | SQL de edição/exclusão/status | Smoke + TS07/TS11; aprovado |
+| RF05 | HU09; B06/B07 | dashboard_data e UI | Smoke + contagens por status conferidas no banco; aprovado |
+| RS01 | HU01/HU02/HU10; B01/B03/B07 | password_hash/password_verify | TS02/TS03; aprovado |
+| RS02 | HU02–HU09; B02–B07 | current_user/require_user | TS01/TS12; aprovado |
+| RS03 | HU02–HU09; B02–B07 | require_user e ações admin | TS06/TS07; aprovado |
+| RS04 | HU01–HU10; B01–B07 | PDO nativo e parâmetros | TS08; aprovado |
+| RS05 | HU01/HU03–HU09; B02–B07 | e e UI compartilhada | TS09 em Chromium; aprovado |
+| RS06 | HU04/HU05; B02/B04/B07 | get_ticket e predicados SQL | TS04/TS11; aprovado |
+| RS07 | HU01–HU03/HU05/HU07/HU08; B02–B05/B07 | check_csrf e POST | TS10, nove operações; aprovado |
+| RS08 | HU02; B02/B03/B07 | sessão/login/logout | Smoke + TS12, replay; aprovado |
+| RS09 | HU01–HU08/HU10; B01–B05/B07 | validação compartilhada/formulários | TS07/TS08 e funcionais extras; aprovado |
+| RS10 | HU01/HU10; B01/B03/B07 | perfil fixo e seed CLI | TS05; aprovado |
+| Menu/design | HU01–HU09; B06/B07 | UI e style.css | Chromium 1366/360, Tab/Enter, labels e screenshots; aprovado no escopo local; Impeccable pendente |
+
+Nenhum requisito obrigatório de segurança/funcionalidade sem cobertura identificada. B07: testes e revisão Chromium executados; limitação remanescente de Impeccable indisponível. Validação individual preenchida como material de estudo, sujeita à revisão do aluno; não presumir entrega acadêmica realizada.

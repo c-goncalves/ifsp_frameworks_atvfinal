@@ -22,15 +22,15 @@ Fonte primária: `source/AF.pdf`, material privado disponível localmente. [CONT
 | RS09 | Validação de dados no servidor |
 | RS10 | Impedir atribuição de perfil administrativo por funcionário |
 
-Menu dinâmico por perfil: requisito adicional preservado pelo prompt de migração registrado em [PROMPTS.md](../PROMPTS.md) (arquivo original ausente na árvore atual), sem substituir RS02/RS03. Não atribuir essa exigência ao professor sem outra fonte.
+Menu dinâmico por perfil: requisito adicional preservado pelo prompt de migração registrado em [PROMPTS.md](agents/PROMPTS.md) (arquivo original ausente na árvore atual), sem substituir RS02/RS03. Não atribuir essa exigência ao professor sem outra fonte.
 
-Pesquisa, paginação, auditoria de ações, bloqueio temporário de login e expiração por inatividade são opcionais após o MVP; não incluí-los como obrigatórios. Os doze testes de segurança permanecem previstos em [TESTES.md](../TESTES.md).
+Pesquisa, paginação, auditoria de ações, bloqueio temporário de login e expiração por inatividade são opcionais após o MVP; não incluí-los como obrigatórios. Os doze testes de segurança permanecem previstos em [TESTES.md](agents/TESTES.md).
 
-Backlog e dependências ficam em [PLANEJAMENTO.md](../PLANEJAMENTO.md); modelagem e rotas em [ARQUITETURA.md](ARQUITETURA.md); vínculos em [RASTREABILIDADE.md](RASTREABILIDADE.md).
+Backlog e dependências ficam em [PLANEJAMENTO.md](agents/PLANEJAMENTO.md); modelagem e rotas em [ARQUITETURA.md](ARQUITETURA.md); vínculos em [RASTREABILIDADE.md](RASTREABILIDADE.md).
 
 ## Problema, objetivo e MVP
 
-Contexto e público em [PRODUCT.md](../PRODUCT.md): funcionários precisam abrir e acompanhar suas solicitações; administradores precisam atendê-las sem exposição indevida de dados. Sucesso do MVP significa executar cadastro → login → abertura → atendimento → resolução, com isolamento entre funcionários e controles de segurança verificáveis.
+Contexto e público em [PRODUCT.md](agents/PRODUCT.md): funcionários precisam abrir e acompanhar suas solicitações; administradores precisam atendê-las sem exposição indevida de dados. Sucesso do MVP significa executar cadastro → login → abertura → atendimento → resolução, com isolamento entre funcionários e controles de segurança verificáveis.
 
 Incluído: todos os RF/RS acima, menu por perfil, lista e detalhe de chamados, painel com três contagens reais e dados fictícios de demonstração. Uma única aplicação e duas tabelas; sem integração externa, API, anexos ou gestão de usuários. Não há requisito de publicação pública; preservar execução local em 8082.
 
@@ -47,7 +47,7 @@ Should/Could não comprometem a conclusão acadêmica e não autorizam trabalho 
 
 ## Histórias e critérios de aceitação
 
-Todos os critérios abaixo são planejados, não resultados de testes. Casos S01–S12 e F01–F09 estão definidos em [TESTES.md](../TESTES.md).
+Todos os critérios abaixo são planejados, não resultados de testes. Casos S01–S12 e F01–F09 estão definidos em [TESTES.md](agents/TESTES.md).
 
 | História | Como usuário, quero… | Critérios observáveis de aceitação |
 |---|---|---|
@@ -62,7 +62,7 @@ Todos os critérios abaixo são planejados, não resultados de testes. Casos S01
 | HU09 | Funcionário/administrador: acompanhar painel e navegação próprios do perfil | Três contagens calculadas no banco (pendente/em atendimento/resolvido), restritas ao funcionário ou globais ao administrador; valores acompanham alterações sem números fixos. Menu oferece apenas ações do perfil, incluindo logout. URL direta continua protegida. |
 | HU10 | Responsável pela demonstração: preparar base fictícia reproduzível | Schema cria users/tickets relacionadas. Script CLI cria Roberto administrador, Carlos e Mariana funcionários e chamados distintos cobrindo os três status, usando hashes e senhas fictícias fornecidas localmente, sem exibi-las. Reexecução não duplica nem apaga dados existentes; inconsistência exige diagnóstico, sem reset automático. |
 
-Todas as histórias aplicam os controles RS pertinentes, não apenas o fluxo de sucesso. Critérios específicos de RS01–RS10 estão em [SEGURANCA.md](../SEGURANCA.md), evitando repeti-los em cada história.
+Todas as histórias aplicam os controles RS pertinentes, não apenas o fluxo de sucesso. Critérios específicos de RS01–RS10 estão em [SEGURANCA.md](agents/SEGURANCA.md), evitando repeti-los em cada história.
 
 ## Matriz de permissões
 

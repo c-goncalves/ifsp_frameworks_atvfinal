@@ -1,6 +1,6 @@
 # HelpDesk
 
-Sistema interno acadêmico de chamados para funcionários e administradores. **Fase 02 concluída**, com cadastro, autenticação, autorização, CRUD, atendimento administrativo e painéis reais. Requisitos finais: RF01–RF05 e RS01–RS10 do AF.pdf, consultado localmente e excluído do Git.
+Sistema interno acadêmico de chamados para funcionários e administradores. **MVP implementado e validado localmente**, com cadastro, autenticação, autorização, CRUD, atendimento administrativo e painéis reais. Requisitos finais: RF01–RF05 e RS01–RS10 do AF.pdf, consultado localmente e excluído do Git.
 
 ## Tecnologias
 
@@ -19,6 +19,8 @@ PHP 8.4, Apache, MySQL 8.4, PDO, Composer 2, HTML5, CSS3, Bootstrap 5.3.9 local 
 
 ## Executar
 
+Execute os comandos a partir da raiz do projeto, independentemente do diretório local escolhido.
+
 Requer Docker Engine com Compose e acesso ao daemon. Não é necessário instalar PHP ou Composer no host.
 
 Nesta cópia, `.env` preexistente foi preservado, mas não é um dotenv válido. Use explicitamente `.env.local`, gerado com senhas aleatórias e permissão 0600. Em um clone novo:
@@ -36,7 +38,7 @@ docker compose --env-file .env.local config --quiet
 docker compose --env-file .env.local up -d --build --wait
 ```
 
-Nesta cópia local, as portas 8080 e 8081 estavam ocupadas por outros serviços e `.env.local` usa APP_PORT=8082 e APP_URL=http://localhost:8082. Acesse http://localhost:8082. Em um clone novo, o padrão do exemplo é 8080. A entrada executa `SELECT 1` e redireciona ao login ou painel do perfil. Falha de banco retorna 503 genérico; o healthcheck acompanha o redirecionamento sem autenticação.
+Para reproduzir o ambiente validado, configure APP_PORT=8082 e APP_URL=http://localhost:8082 em `.env.local` após copiar o exemplo. Acesse http://localhost:8082. Compose e exemplo mantêm 8080 como padrão configurável; nenhum endereço externo é necessário. A entrada executa `SELECT 1` e redireciona ao login ou painel do perfil. Falha de banco retorna 503 genérico; o healthcheck acompanha o redirecionamento sem autenticação.
 
 ```bash
 docker compose --env-file .env.local ps
@@ -61,7 +63,7 @@ O serviço fica em 127.0.0.1 por padrão. HTTPS público e proxy ainda precisam 
 
 Bootstrap distribuído localmente para evitar requisições do navegador a terceiros. Licença em `public/assets/css/BOOTSTRAP-LICENSE.txt`; origem: https://getbootstrap.com/docs/5.3/getting-started/download/ . Helpers de extensões seguem a imagem oficial PHP: https://hub.docker.com/_/php .
 
-Consulte [TESTES.md](TESTES.md) para resultados reais e [PLANEJAMENTO.md](PLANEJAMENTO.md) para o roadmap atual. As responsabilidades dos documentos e a arquitetura simplificada estão em [docs/ARQUITETURA.md](docs/ARQUITETURA.md), com requisitos em [docs/PRD.md](docs/PRD.md). B01–B06 implementadas; auditoria final e revisão visual aprofundada aguardam autorização da Fase 03.
+Consulte [TESTES.md](docs/agents/TESTES.md) para resultados reais e [PLANEJAMENTO.md](docs/agents/PLANEJAMENTO.md) para o roadmap atual. As responsabilidades dos documentos e a arquitetura simplificada estão em [docs/ARQUITETURA.md](docs/ARQUITETURA.md), com requisitos em [docs/PRD.md](docs/PRD.md). B01–B06 implementadas; TS01–TS12 aprovados na Fase 03 e revisão em Chromium desktop/móvel realizada. Revisão específica Impeccable pendente por indisponibilidade; entrega ao professor não confirmada.
 
 ## Preparar banco e contas fictícias
 
@@ -100,3 +102,28 @@ python3 tests/Integration/smoke.py
 ```
 
 Requer Python 3 padrão, acesso local a 8082 e ao Docker. O script cria uma conta fictícia e chamados próprios para verificar o fluxo e remove apenas esses dados ao terminar; preserva o seed. Usa `.env.demo.json` sem mostrar senhas. Não substitui os doze testes finais, revisão manual ou Impeccable da Fase 03. Nenhum framework de testes adicional é necessário.
+
+## Auditoria e entrega local
+
+Identificação acadêmica, quando exigida pelo professor, deve ficar em `docs/IDENTIFICACAO_LOCAL.md`, documento local ignorado pelo Git e excluído da imagem. A documentação pública permanece genérica. Histórico atual contém quatro commits temáticos organizados após a Fase 02, sem versões antigas fabricadas ou datas alteradas. A auditoria não gerou novo commit automático.
+
+```bash
+python3 -B tests/Integration/audit.py
+# Retestes direcionados quando a mudança justificar:
+python3 -B tests/Integration/audit.py --functional-extra
+python3 -B tests/Integration/audit.py --visual-only
+```
+
+Requer acesso ao Docker e Chromium já instalado (cache Playwright, chromium/google-chrome no PATH ou CHROME_BIN). Não instala dependências nem usa perfil pessoal. Cria registros temporários identificáveis e remove apenas os próprios registros; compara os registros originais antes/depois. Se navegador faltar, TS09 deve ficar Não testado, sem inferir execução de XSS a partir de HTML escapado.
+
+Nesta execução: 12 testes de segurança aprovados, smoke integrado e casos funcionais complementares aprovados; revisão real em 1366px/360px. Nenhuma vulnerabilidade concreta identificada no escopo; não é garantia de segurança absoluta. Tabela refinada para legibilidade e retestada. Impeccable indisponível, HTTPS público e certificação de acessibilidade não validados.
+
+Resultados em [TESTES.md](docs/agents/TESTES.md), índice de [evidências locais](docs/evidencias/README.md) e [respostas de estudo](docs/VALIDACAO_INDIVIDUAL.md). JSON/screenshots sanitizados ficam ignorados por padrão, sem credenciais/cookies/tokens; revise os anexos antes de qualquer envio. Revisão pelo aluno e entrega acadêmica permanecem pendentes. Não publicar `.env*`, vendor ou materiais privados.
+
+## Privacidade e publicação
+
+Arquivos atuais revisados na REV02: prompts históricos usam referências portáteis, evidências mostram somente contas fictícias e as senhas são geradas por cada instalação em arquivos locais ignorados. Os originais dos prompts sanitizados foram preservados em backups locais privados, fora da imagem e do versionamento. Materiais da disciplina não são necessários para executar a aplicação e não devem acompanhar a publicação.
+
+**Histórico de main sanitizado com autorização específica:** os caminhos pessoais foram substituídos, preservando o conteúdo técnico, as mensagens e as datas dos commits. A identidade pública/noreply já configurada foi mantida. Backups e objetos históricos originais permanecem somente locais e privados; não publicar o diretório .git ou backups como arquivos.
+
+O desenvolvedor autorizou posteriormente a sanitização, o commit e o envio da branch main ao origin. Registros em [docs/DECISOES.md](docs/DECISOES.md) e [TESTES.md](docs/agents/TESTES.md). Somente os arquivos elegíveis e a referência sanitizada devem ser enviados; evidências privadas e arquivos locais continuam ignorados.

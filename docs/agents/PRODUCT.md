@@ -2,7 +2,7 @@
 
 Uma empresa recebe solicitações de suporte por mensagens, dificultando acompanhamento e resolução. O HelpDesk pretende centralizar chamados e restringir cada usuário às operações permitidas. Funcionários acompanham os próprios chamados; administradores atendem e acompanham o conjunto.
 
-A entrega acadêmica deve demonstrar funcionamento, segurança, justificativa das decisões e aprendizagem individual. Fonte primária: AF.pdf local. Requisitos e limites do MVP em [docs/PRD.md](docs/PRD.md), tecnicamente consolidado e aguardando aprovação humana; roadmap em [PLANEJAMENTO.md](PLANEJAMENTO.md).
+A entrega acadêmica deve demonstrar funcionamento, segurança, justificativa das decisões e aprendizagem individual. Fonte primária: AF.pdf local. Requisitos e limites do MVP em [docs/PRD.md](../PRD.md), tecnicamente consolidado e aguardando aprovação humana; roadmap em [PLANEJAMENTO.md](PLANEJAMENTO.md).
 
 ## Resultado e público
 
