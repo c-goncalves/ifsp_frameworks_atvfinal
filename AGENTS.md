@@ -1,0 +1,16 @@
+# Regras do projeto HelpDesk
+
+- A infraestrutura da Fase 00 está concluída; preserve os resultados em [TESTES.md](TESTES.md). Serviço local em http://localhost:8082. Não recrie Docker, Composer ou a conexão já validada sem necessidade concreta; preserve porta, credenciais, volumes, DocumentRoot e MySQL sem porta publicada.
+- Roadmap: 00 infraestrutura concluída; 01 planejamento concluído e execução autorizada pelo envio da Fase 02; 02 implementação concluída; 03 auditoria, validação e entrega pendente. Consulte [PLANEJAMENTO.md](PLANEJAMENTO.md) para tarefas e dependências.
+- `docs/source/AF.pdf` é a fonte primária. Preserve RF01–RF05, RS01–RS10 e os doze testes de segurança. O menu por perfil é requisito adicional desta migração, não deve ser atribuído ao AF.pdf.
+- O [PRD aprovado](docs/PRD.md) orientará a implementação; as decisões de implementação foram autorizadas pelo envio de docs/prompts/02-implementacao.md. Consulte apenas os documentos pertinentes à tarefa, incluindo [arquitetura](docs/ARQUITETURA.md), [segurança](SEGURANCA.md) e as duas skills em `skills/` quando aplicáveis.
+- Priorize o MVP; extras não se tornam obrigatórios. Não implemente fora do backlog autorizado nem avance de fase sem validação humana. Tarefas internas da fase autorizada podem ser executadas incrementalmente sem prompts ou aprovações separados; solicite intervenção apenas para decisões relevantes, conflitos ou bloqueadores.
+- Adote PHP nativo renderizado no servidor, funções/classes compartilhadas e componentes Bootstrap. Não force camadas independentes, ORM, API REST ou abstrações sem necessidade.
+- Verifique todas as permissões no back-end, inclusive perfil, propriedade e status. Menu dinâmico e ocultação de controles não autorizam operações. Considere segurança durante cada incremento.
+- Preserve funcionalidades validadas, materiais originais e dados persistentes. Justifique mudanças relevantes e registre decisões em [DECISOES.md](docs/DECISOES.md) e prompts em [PROMPTS.md](PROMPTS.md).
+- Não invente resultados, aprovações humanas ou credenciais reais. Use dados fictícios no desenvolvimento de negócio. Não exiba ou versione segredos e não envie dados a serviços externos.
+- Prefira testes HTTP com ferramentas existentes, consulta direta ao banco e revisão manual no navegador. Repita testes apenas quando alterações ou dúvidas concretas justificarem; registre evidências e limites em TESTES.md.
+- Faça buscas direcionadas, reutilize análises, limite logs e evite reler documentos extensos. Não instale dependências desnecessárias, duplique documentação ou faça refatorações apenas estéticas. Encerre ao atingir o escopo autorizado sem comprometer segurança ou qualidade.
+- Não execute commit, push ou operações destrutivas automaticamente. A revisão visual com Impeccable é prevista para a Fase 03; não instalar ferramentas nesta migração.
+
+- REV01 já concluída conforme informação do usuário; não reabrir a revisão arquitetural. Referência vigente: PRD consolidado, backlog B01–B07 e matriz de rastreabilidade. Skills já validadas: preservar e não repetir validação sem alteração necessária. Fase 02 concluída com verificações incrementais; não iniciar B07/Fase 03 sem nova autorização.
