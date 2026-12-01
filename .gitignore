@@ -26,3 +26,55 @@ credentials*.json
 
 *dump*.sql
 *backup*.sql
+
+# REV02: dados pessoais, artefatos locais e capturas de tráfego
+/.idea/
+/.vscode/
+/.aws/
+/.ssh/
+/.local/
+/sessions/
+/storage/sessions/
+/docs/IDENTIFICACAO_LOCAL.md
+__pycache__/
+*.py[cod]
+*.orig
+*.rej
+*.backup
+*.old
+*.zip
+*.7z
+*.rar
+*.tar
+*.tgz
+*.tar.gz
+*.har
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.DS_Store
+Thumbs.db
+desktop.ini
+*Zone.Identifier
+
+# Autenticação local de ferramentas e navegador
+/auth.json
+/cookies.json
+/cookies.txt
+/tokens.json
+/.netrc
+/.git-credentials
+/playwright/.auth/
+/test-results/
+/playwright-report/
+*.session
+
+# Codex: configuração, instruções locais, sessões, logs e metadados
+# Padrões sem barra inicial valem também para subdiretórios.
+.[Cc][Oo][Dd][Ee][Xx]*
+[Cc][Oo][Dd][Ee][Xx]*
+*.[Cc][Oo][Dd][Ee][Xx]
+*.[Cc][Oo][Dd][Ee][Xx].*
+AGENTS.md
+AGENTS.override.md
